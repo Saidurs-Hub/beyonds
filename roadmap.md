@@ -12,3 +12,6 @@
 - [x] Switch only Shondhibazar's card photo and add feature configs for the four other posts without changing article text.
 - [x] Support decimal count-up values and verify all five posts, mobile layouts and unchanged Research; do not publish.
 - [x] Hide Nava's navigation, Investments bridge, and direct page access while preserving it for restoration; verify without publishing.
+
+- [x] Restore the retained Nava route and standard desktop/mobile navigation without changing page design or the Investments bridge.
+- [x] Verify Nava on desktop/mobile, single-line desktop navigation, and report palette differences without publishing.
