@@ -69,7 +69,7 @@ export default function Nava() {
           <h1>{content.hero.title}</h1>
           <p className="nava-tagline">{content.hero.tagline}</p>
           <p className="nava-hero-description">{content.hero.description}</p>
-          <div className="nava-main-actions"><Button asChild className="nava-main-action"><a href="#invest">Join as an investor<ArrowRight aria-hidden="true" /></a></Button><Button asChild variant="outline" className="nava-main-action nava-main-action-outline"><Link to="/contact">Partner with us<ArrowRight aria-hidden="true" /></Link></Button></div>
+          <div className="nava-main-actions"><Button asChild className="nava-main-action"><a href="#invest">Invest<ArrowRight aria-hidden="true" /></a></Button><Button asChild variant="outline" className="nava-main-action nava-main-action-outline"><Link to="/contact">Fundraise<ArrowRight aria-hidden="true" /></Link></Button></div>
         </section>
         <section className="nava-page-section">
           <SectionLabel number="01" label="Why NAVA" />
