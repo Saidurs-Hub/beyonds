@@ -32,3 +32,6 @@
 
 - [x] Add an opaque scrolled header to PageLayout and the home page, including mobile menu and anchor clearance.
 - [x] Verify all requested pages at 1280, 768 and 390 px, at the top and scrolled, then commit without publishing.
+
+- [x] Restore the 77dfa92 header geometry while retaining only the purple scrolled background and anchor clearance.
+- [x] Compare original, new top and new scrolled bounding boxes on five pages at three widths; run tests/build and commit without publishing.

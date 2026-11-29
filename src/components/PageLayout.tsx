@@ -100,12 +100,12 @@ const PageLayout = ({ children, title, subtitle, titlePrefix, heroImage, heroAlt
             </div>
 
             {/* Nav over hero */}
-            <header className={`site-header fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-20 flex items-center justify-center ${headerSolid ? "site-header--solid" : ""}`}>
+            <header className={`site-header fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-20 py-6 flex items-center justify-center ${headerSolid ? "site-header--solid" : ""}`}>
               <Link
                 to="/"
                 className="absolute left-6 md:left-12 lg:left-20 flex items-center"
               >
-                <img src={bsvLogo} alt="Beyond S Ventures" className="site-header-logo h-24 brightness-0 invert opacity-80 hover:opacity-100" />
+                <img src={bsvLogo} alt="Beyond S Ventures" className="site-header-logo h-24 brightness-0 invert opacity-80 hover:opacity-100 transition-opacity" />
               </Link>
               <nav className={`site-header-nav ${bare ? "hidden xl:flex" : "hidden md:flex"} items-center nav-pill rounded-full px-6 py-2 gap-6`} aria-label="Main navigation">
                 {navLinks.map((link) => (
@@ -179,12 +179,12 @@ const PageLayout = ({ children, title, subtitle, titlePrefix, heroImage, heroAlt
           </div>
         ) : (
           <>
-            <header className={`site-header fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-20 flex items-center justify-center ${headerSolid ? "site-header--solid" : ""}`}>
+            <header className={`site-header fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-20 py-6 flex items-center justify-center ${headerSolid ? "site-header--solid" : ""}`}>
               <Link
                 to="/"
                 className="absolute left-6 md:left-12 lg:left-20 flex items-center"
               >
-                <img src={bsvLogo} alt="Beyond S Ventures" className={`site-header-logo h-24 ${backgroundColor || gradient || bare ? "brightness-0 invert opacity-90 hover:opacity-100" : "opacity-60 hover:opacity-100"}`} />
+                <img src={bsvLogo} alt="Beyond S Ventures" className={`site-header-logo h-24 transition-opacity ${backgroundColor || gradient || bare ? "brightness-0 invert opacity-90 hover:opacity-100" : "opacity-60 hover:opacity-100"}`} />
               </Link>
               <nav className={`site-header-nav ${bare ? "hidden xl:flex" : "hidden md:flex"} items-center nav-pill rounded-full px-6 py-2 gap-6`} aria-label="Main navigation">
                 {navLinks.map((link) => (

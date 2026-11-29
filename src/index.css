@@ -226,45 +226,27 @@
   .nava-bridge:hover .nava-bridge-button { background: var(--nava-bridge-label); }
   .nava-bridge:focus-visible { outline: 2px solid var(--nava-bridge-label); outline-offset: 4px; }
 
-  /* The transparent header stays unchanged at the top, then becomes an opaque viewport bar. */
-  .site-header {
-    padding-block: 24px;
+  /* Preserve the original header box. Only this absolute background layer changes on scroll. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    height: 80px;
+    pointer-events: none;
     background: transparent;
-    transition: background-color 225ms ease, border-color 225ms ease, box-shadow 225ms ease, padding 225ms ease;
+    border-bottom: 1px solid transparent;
+    transition: background-color 225ms ease;
   }
-  .site-header--solid {
-    justify-content: flex-end;
-    min-height: 89px;
-    padding-block: 8px;
+  .site-header--solid::before {
     background: var(--site-header-solid);
-    border-bottom: 1px solid hsl(var(--service-lavender) / 0.22);
+    border-bottom-color: hsl(var(--service-lavender) / 0.22);
     box-shadow: 0 8px 24px hsl(var(--page-ink) / 0.3);
   }
-  .site-header-logo {
-    flex-shrink: 0;
-    transition: height 225ms ease, opacity 225ms ease;
-  }
-  .site-header--solid .site-header-logo { height: 72px; }
-  .site-header-home-logo {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 225ms ease, visibility 225ms ease;
-  }
-  .site-header--solid .site-header-home-logo {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .site-header--solid .site-header-nav {
-    gap: 12px;
-    margin-left: auto;
-    padding-inline: 12px;
-  }
-  .site-header--solid:has(.site-header-extra) .site-header-nav { margin-right: 24px; }
-  .site-header-home-spacer { height: 68px; flex: none; }
   .site-mobile-menu {
-    top: 89px;
+    top: 80px;
     overflow-y: auto;
     padding-top: 24px;
     background: var(--site-header-solid);
@@ -273,21 +255,14 @@
   :is(#build, #accelerate, #invest) { scroll-margin-top: 104px; }
 
   @media (min-width: 768px) {
-    .site-header--solid { min-height: 97px; }
-    .site-header--solid .site-header-logo { height: 80px; }
-    .site-header-home-spacer { height: 82px; }
+    .site-header::before { height: 97px; }
     .site-mobile-menu { top: 97px; }
     :is(#build, #accelerate, #invest) { scroll-margin-top: 120px; }
-  }
-  @media (min-width: 1280px) {
-    .site-header--solid .site-header-nav { gap: 24px; padding-inline: 24px; }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .site-header-logo,
-  .site-header-home-logo {
+  .site-header::before {
     transition: none !important;
   }
 }
