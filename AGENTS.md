@@ -1,7 +1,7 @@
 # Architecture rules
 
 - Keep new NAVA copy in its page-level content object and styles scoped to `.nava-page` and `.nava-dialog`; archive the original as NavaOld with `.nava-old` styles and unchanged assets, so neither layout can affect other pages.
-- Serve new NAVA at /nava through existing navigation and retain the old page unlinked at /nava-old with noindex; keep route metadata in useNavaMetadata so navigation restores prior metadata.
+- Serve new NAVA at /nava reached from the Services page program link, not from the shared nav, and retain the old page unlinked at /nava-old with noindex; keep route metadata in useNavaMetadata so navigation restores prior metadata.
 - Use PageLayout's optional bare mode only for custom full-width page content and footer; its default rendering must preserve existing pages and shared BSV navigation.
 - Define Investments bridge styling with semantic global tokens because the Nava-only stylesheet must not load on other pages.
 - Blog posts live in `src/data/blogPosts.ts` and are rendered by the shared `BlogCard` on Insights and BlogPost, so adding a post is one data entry and card rendering stays consistent.

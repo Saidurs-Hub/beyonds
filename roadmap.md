@@ -27,3 +27,5 @@
 
 - [x] Archive original NAVA unchanged at /nava-old and rebuild /nava with BSV open-layout styling, sample deals and restored forms.
 - [x] Verify archive, navigation, Services link, responsive layouts and form validation without submitting enquiries or publishing.
+
+- [x] Remove the NAVA link from shared and home navigation, keeping the Services program link and direct /nava access; verify without publishing.
