@@ -1,18 +1,5 @@
-/* Draft-only presentation. Existing Services, shared navigation and footer are untouched. */
-.page-gradient-services:has(> .services-new) {
-  background-image: linear-gradient(135deg, hsl(var(--page-maroon)), hsl(var(--page-maroon-deep)) 42%, hsl(var(--page-blue-purple)) 82%);
-}
+/* Draft-only program cards, stats and dialogs. Layout comes from the existing Services page. */
 .services-new, .services-new-dialog { color: hsl(var(--service-paper)); letter-spacing: 0; }
-.services-new { padding-top: 148px; }
-.services-new .draft-inner { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-.services-new .draft-hero { padding-block: 35px 80px; }
-.services-new .draft-hero h1 { font-size: 88px; line-height: 1; font-weight: 300; }
-.services-new .draft-tagline { font-family: var(--font-display); font-size: 48px; font-weight: 300; line-height: 1.12; }
-.services-new .draft-section { padding-block: 80px; border-top: 1px solid hsl(var(--service-lavender) / .22); scroll-margin-top: 120px; }
-.services-new .draft-section-label { display: flex; align-items: center; gap: 16px; font-size: 11px; text-transform: uppercase; color: hsl(var(--service-lavender)); }
-.services-new .draft-section-label::after { content: ''; flex: 1; height: 1px; max-width: 100px; background: hsl(var(--service-lavender) / .35); }
-.services-new .draft-heading { font-size: 52px; line-height: 1.12; font-weight: 300; color: hsl(var(--service-paper)); margin-block: 24px 36px; max-width: 780px; }
-.services-new .draft-copy { font-size: 15px; line-height: 1.9; color: hsl(var(--service-paper) / .75); }
 .services-new .draft-card { height: auto; white-space: normal; text-align: left; justify-content: flex-start; align-items: stretch; border: 1px solid hsl(var(--service-lavender) / .25); background: hsl(var(--service-paper) / .035); color: hsl(var(--service-paper)); padding: 24px; border-radius: 4px; }
 .services-new .draft-card:hover { background: hsl(var(--service-paper) / .075); border-color: hsl(var(--service-lavender) / .6); }
 .services-new .draft-card h3 { font-family: var(--font-body); font-size: 17px; font-weight: 600; line-height: 1.5; }
@@ -22,25 +9,14 @@
 .services-new .draft-stat-label { font-size: 12px; line-height: 1.65; color: hsl(var(--service-paper) / .75); margin-top: 20px; }
 .services-new .draft-action, .services-new-dialog .draft-action { background: hsl(var(--service-paper)); color: hsl(var(--page-maroon-deep)); border: 1px solid hsl(var(--service-paper)); }
 .services-new .draft-action:hover, .services-new-dialog .draft-action:hover { background: hsl(var(--service-lavender)); }
-.services-new .draft-link { color: hsl(var(--service-paper)); }
-.services-new .draft-link:hover { background: hsl(var(--service-paper) / .06); }
 .services-new a:focus-visible, .services-new button:focus-visible, .services-new-dialog :focus-visible { outline: 2px solid hsl(var(--service-lavender)); outline-offset: 4px; }
 .services-new-dialog { background: hsl(var(--page-blue-purple)); border-color: hsl(var(--service-lavender) / .35); width: calc(100% - 32px); max-height: 90dvh; overflow-y: auto; border-radius: 8px; }
 .services-new-dialog h2 { font-family: var(--font-display); font-size: 32px; font-weight: 300; line-height: 1.2; letter-spacing: 0; }
-.services-new-dialog .draft-field { background: hsl(var(--service-paper) / .04); border-color: hsl(var(--service-lavender) / .35); color: hsl(var(--service-paper)); }
-.services-new-dialog [role=option]:focus { background: hsl(var(--page-maroon-deep)); color: hsl(var(--service-paper)); }
 @media (max-width: 1023px) {
-  .services-new .draft-heading { font-size: 44px; }
   .services-new .draft-stat-value { font-size: 34px; }
   .services-new .draft-stat { padding: 22px; }
 }
 @media (max-width: 639px) {
-  .services-new { padding-top: 128px; }
-  .services-new .draft-hero { padding-block: 24px 52px; }
-  .services-new .draft-hero h1 { font-size: 64px; }
-  .services-new .draft-tagline { font-size: 36px; }
-  .services-new .draft-heading { font-size: 36px; }
-  .services-new .draft-section { padding-block: 52px; }
   .services-new .draft-stat { min-height: 136px; }
   .services-new .draft-stat-value { font-size: 40px; }
 }

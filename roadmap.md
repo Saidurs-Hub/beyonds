@@ -18,3 +18,6 @@
 
 - [x] Build unlinked /services-new draft with supplied sections, sample deals, dialogs and validated investment forms.
 - [x] Verify existing Services unchanged, draft at 1280/768/390, interactions and stored submission, then commit without publishing.
+
+- [x] Match the unlinked Services draft to the current Services hero, stage band and headers, preserving approved programs and stats and removing investment extras.
+- [x] Verify the draft at 1280/768/390, program interactions, metadata and pixel-identical existing Services; commit without publishing.
