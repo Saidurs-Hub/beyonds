@@ -219,4 +219,69 @@
   .nava-bridge-button { display: inline-flex; margin-top: 24px; padding: 12px 20px; border-radius: 6px; background: var(--nava-bridge-mint); color: var(--nava-bridge-deep); font-size: 14px; font-weight: 600; }
   .nava-bridge:hover .nava-bridge-button { background: var(--nava-bridge-label); }
   .nava-bridge:focus-visible { outline: 2px solid var(--nava-bridge-label); outline-offset: 4px; }
+
+  /* The transparent header stays unchanged at the top, then becomes an opaque viewport bar. */
+  .site-header {
+    padding-block: 24px;
+    background: transparent;
+    transition: background-color 225ms ease, border-color 225ms ease, box-shadow 225ms ease, padding 225ms ease;
+  }
+  .site-header--solid {
+    justify-content: flex-end;
+    min-height: 89px;
+    padding-block: 8px;
+    background: hsl(var(--page-blue-purple));
+    border-bottom: 1px solid hsl(var(--service-lavender) / 0.22);
+    box-shadow: 0 8px 24px hsl(var(--page-ink) / 0.3);
+  }
+  .site-header-logo {
+    flex-shrink: 0;
+    transition: height 225ms ease, opacity 225ms ease;
+  }
+  .site-header--solid .site-header-logo { height: 72px; }
+  .site-header-home-logo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 225ms ease, visibility 225ms ease;
+  }
+  .site-header--solid .site-header-home-logo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .site-header--solid .site-header-nav {
+    gap: 12px;
+    margin-left: auto;
+    padding-inline: 12px;
+  }
+  .site-header--solid:has(.site-header-extra) .site-header-nav { margin-right: 24px; }
+  .site-header-home-spacer { height: 68px; flex: none; }
+  .site-mobile-menu {
+    top: 89px;
+    overflow-y: auto;
+    padding-top: 24px;
+    background: hsl(var(--page-blue-purple));
+    box-shadow: 0 16px 28px hsl(var(--page-ink) / 0.28);
+  }
+  :is(#build, #accelerate, #invest) { scroll-margin-top: 104px; }
+
+  @media (min-width: 768px) {
+    .site-header--solid { min-height: 97px; }
+    .site-header--solid .site-header-logo { height: 80px; }
+    .site-header-home-spacer { height: 82px; }
+    .site-mobile-menu { top: 97px; }
+    :is(#build, #accelerate, #invest) { scroll-margin-top: 120px; }
+  }
+  @media (min-width: 1280px) {
+    .site-header--solid .site-header-nav { gap: 24px; padding-inline: 24px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header-logo,
+  .site-header-home-logo {
+    transition: none !important;
+  }
 }

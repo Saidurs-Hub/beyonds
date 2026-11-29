@@ -29,3 +29,6 @@
 - [x] Verify archive, navigation, Services link, responsive layouts and form validation without submitting enquiries or publishing.
 
 - [x] Remove the NAVA link from shared and home navigation, keeping the Services program link and direct /nava access; verify without publishing.
+
+- [x] Add an opaque scrolled header to PageLayout and the home page, including mobile menu and anchor clearance.
+- [x] Verify all requested pages at 1280, 768 and 390 px, at the top and scrolled, then commit without publishing.
