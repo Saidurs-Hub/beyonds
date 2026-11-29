@@ -11,5 +11,6 @@
 - Keep optional cardCover separate from the article cover so card photo changes preserve hero fallback images; count-up helpers preserve numeric precision and surrounding units for all feature stats.
 - Serve the current Services page at /services with scoped services.css and local stat helpers; retain ServicesOld unchanged visually at the unlinked, noindex /services-old route and redirect /services-new to /services, so the archive remains restorable.
 
+- Style the scrolled header bar and the mobile menu beneath it with the `--site-header-solid` token only, so the bar's purple stays independent of the page gradient tokens.
 - NAVA investment forms reuse the restored ServicesNewForm and servicesNewForms helpers with the existing submit-inquiry function; include form type, investor type and phone in the message because the handler persists only its original fields.
 - Keep NAVA sample deals in navaDealsSample and investment limits in navaInvestmentOptions so content replacement and rule tests remain independent of rendering.

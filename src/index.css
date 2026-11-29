@@ -73,6 +73,12 @@
     --service-lavender: 341 25% 75%;
     --service-paper: 341 20% 95%;
 
+    /* Solid fill for the scrolled header bar and the mobile menu under it.
+       Sampled from the page background gradient at the point where the plum
+       stop blends into the burgundy stop, so it reads as a dark purple that
+       leans toward the maroon rather than the blue-purple used elsewhere. */
+    --site-header-solid: #502844;
+
     --sidebar-background: 341 50% 8%;
     --sidebar-foreground: 341 10% 95%;
     --sidebar-primary: 341 30% 90%;
@@ -230,7 +236,7 @@
     justify-content: flex-end;
     min-height: 89px;
     padding-block: 8px;
-    background: hsl(var(--page-blue-purple));
+    background: var(--site-header-solid);
     border-bottom: 1px solid hsl(var(--service-lavender) / 0.22);
     box-shadow: 0 8px 24px hsl(var(--page-ink) / 0.3);
   }
@@ -261,7 +267,7 @@
     top: 89px;
     overflow-y: auto;
     padding-top: 24px;
-    background: hsl(var(--page-blue-purple));
+    background: var(--site-header-solid);
     box-shadow: 0 16px 28px hsl(var(--page-ink) / 0.28);
   }
   :is(#build, #accelerate, #invest) { scroll-margin-top: 104px; }
