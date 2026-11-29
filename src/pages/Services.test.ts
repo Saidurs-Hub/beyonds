@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { statParts } from "./ServicesNew";
+import { statParts } from "./Services";
 
-describe("Services draft stats", () => {
+describe("Services stats", () => {
   it.each([
     ["12,000+", 12000, "", "+", 0, true],
     ["$350K+", 350, "$", "K+", 0, false],

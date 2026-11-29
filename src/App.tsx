@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Suspense, lazy } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -9,7 +9,7 @@ import Index from "./pages/Index.tsx";
 
 const About = lazy(() => import("./pages/About.tsx"));
 const Services = lazy(() => import("./pages/Services.tsx"));
-const ServicesNew = lazy(() => import("./pages/ServicesNew.tsx"));
+const ServicesOld = lazy(() => import("./pages/ServicesOld.tsx"));
 const Portfolio = lazy(() => import("./pages/Portfolio.tsx"));
 const Team = lazy(() => import("./pages/Team.tsx"));
 const Insights = lazy(() => import("./pages/Insights.tsx"));
@@ -29,7 +29,8 @@ const AnimatedRoutes = () => {
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/services-new" element={<ServicesNew />} />
+          <Route path="/services-old" element={<ServicesOld />} />
+          <Route path="/services-new" element={<Navigate to="/services" replace />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/team" element={<Team />} />
           <Route path="/insights" element={<Insights />} />

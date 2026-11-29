@@ -9,4 +9,4 @@
 - PageLayout's optional titlePrefix places post navigation and tags before the heading without changing existing page headers.
 - A post's optional `feature` config switches BlogPost to BlogPostFeature's full-width hero layout via PageLayout's bareContent mode (shared nav and footer kept), so posts without it keep the standard article layout.
 - Keep optional cardCover separate from the article cover so card photo changes preserve hero fallback images; count-up helpers preserve numeric precision and surrounding units for all feature stats.
-- Keep ServicesNew unlinked and reuse the standard Services PageLayout hero and section headers, with draft-scoped program/stat styles and local stat helpers, so the current Services page stays unchanged.
+- Serve the current Services page at /services with scoped services.css and local stat helpers; retain ServicesOld unchanged visually at the unlinked, noindex /services-old route and redirect /services-new to /services, so the archive remains restorable.

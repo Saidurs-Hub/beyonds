@@ -1,0 +1,26 @@
+/* Services-scoped program cards, stats and dialogs, isolated from the archived page. */
+.services-page, .services-page-dialog { color: hsl(var(--service-paper)); letter-spacing: 0; }
+.services-page .service-card { height: auto; white-space: normal; text-align: left; justify-content: flex-start; align-items: stretch; border: 1px solid hsl(var(--service-lavender) / .25); background: hsl(var(--service-paper) / .035); color: hsl(var(--service-paper)); padding: 24px; border-radius: 4px; }
+.services-page .service-card:hover { background: hsl(var(--service-paper) / .075); border-color: hsl(var(--service-lavender) / .6); }
+.services-page .service-card h3 { font-family: var(--font-body); font-size: 17px; font-weight: 600; line-height: 1.5; }
+.services-page .service-stat { min-height: 156px; padding: 28px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+.services-page .service-stat-value { display: grid; width: fit-content; font-family: var(--font-body); font-weight: 500; font-size: 44px; line-height: 1.15; color: hsl(var(--blog-stat-gold)); white-space: nowrap; }
+.services-page .service-stat-value > span { grid-area: 1 / 1; }
+.services-page .service-stat-label { font-size: 12px; line-height: 1.65; color: hsl(var(--service-paper) / .75); margin-top: 20px; }
+.services-page .service-action, .services-page-dialog .service-action { background: hsl(var(--service-paper)); color: hsl(var(--page-maroon-deep)); border: 1px solid hsl(var(--service-paper)); }
+.services-page .service-action:hover, .services-page-dialog .service-action:hover { background: hsl(var(--service-lavender)); }
+.services-page a:focus-visible, .services-page button:focus-visible, .services-page-dialog :focus-visible { outline: 2px solid hsl(var(--service-lavender)); outline-offset: 4px; }
+.services-page-dialog { background: hsl(var(--page-blue-purple)); border-color: hsl(var(--service-lavender) / .35); width: calc(100% - 32px); max-height: 90dvh; overflow-y: auto; border-radius: 8px; }
+.services-page-dialog h2 { font-family: var(--font-display); font-size: 32px; font-weight: 300; line-height: 1.2; letter-spacing: 0; }
+@media (max-width: 1023px) {
+  .services-page .service-stat-value { font-size: 34px; }
+  .services-page .service-stat { padding: 22px; }
+}
+@media (max-width: 639px) {
+  .services-page .service-stat { min-height: 136px; }
+  .services-page .service-stat-value { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.services-page) { scroll-behavior: auto; }
+  .services-page *, .services-page-dialog * { scroll-behavior: auto; animation: none; transition: none; }
+}

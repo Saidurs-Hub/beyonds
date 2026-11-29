@@ -21,3 +21,6 @@
 
 - [x] Match the unlinked Services draft to the current Services hero, stage band and headers, preserving approved programs and stats and removing investment extras.
 - [x] Verify the draft at 1280/768/390, program interactions, metadata and pixel-identical existing Services; commit without publishing.
+
+- [x] Promote the updated Services page to /services, archive the old page at /services-old and redirect the draft address without publishing.
+- [x] Verify both versions, route metadata, navigation, anchors and program behavior at 1280/768/390, then commit and report the prior restore point.
