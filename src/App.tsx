@@ -16,6 +16,7 @@ const Insights = lazy(() => import("./pages/Insights.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const Nava = lazy(() => import("./pages/Nava.tsx"));
+const NavaOld = lazy(() => import("./pages/NavaOld.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const AnimatedRoutes = () => {
           <Route path="/insights/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/nava" element={<Nava />} />
+          <Route path="/nava-old" element={<NavaOld />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AnimatePresence>

@@ -1,0 +1,189 @@
+.nava-old {
+  position:relative; isolation:isolate; --lines-mask:#FFFFFF;
+  --navy:#1B2846; --deep:#131D35; --mint:#1EE3A2; --mint-soft:#8AF2CF; --cyan:#3FD9E8; --slate:#9AA5BF; --ice:#E7ECF5; --soft:#B4BED3; --muted:#8F9AB5; --hairline:rgba(231,236,245,.12);
+  --page-gradient:linear-gradient(180deg,#1B2846 0%,#1F3052 28%,#1A2744 55%,#1E2E50 80%,#18243F 100%);
+  --mint-gradient:linear-gradient(145deg,#26E8AC,#1EE3A2,#17C3A0);
+  --slate-gradient:linear-gradient(140deg,#A9B3CA,#9AA5BF,#8794B2);
+  --deep-gradient:linear-gradient(150deg,#1A2A4C,#131D35,#0E1830);
+  --glow-mint:rgba(30,227,162,.48); --glow-cyan:rgba(63,217,232,.16); --glow-white:rgba(255,255,255,.45); --panel:rgba(19,29,53,.85);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  color:var(--ice); font-family:var(--font-body); background:radial-gradient(45% 30% at 100% 0%, rgba(30,227,162,0.14) 0%, rgba(30,227,162,0) 70%),radial-gradient(ellipse at 100% 8%,var(--glow-cyan),transparent 28%),radial-gradient(ellipse at 0% 45%,var(--glow-cyan),transparent 25%),radial-gradient(ellipse at 100% 85%,var(--glow-cyan),transparent 25%),var(--page-gradient); overflow:clip;
+}
+.nava-old * { box-sizing:border-box; }
+/* HERO RIBBONS — to remove: delete these rules and NavaHeroLines in Nava.tsx. */
+.nava-old .nava-hero-lines { position:absolute; inset:0 0 auto; width:100%; height:900px; z-index:0; pointer-events:none; }
+/* Light grain over the top of the page, behind the content — belongs to the hero ribbons. */
+.nava-old::before { content:""; position:absolute; inset:0 0 auto; height:1000px; pointer-events:none; z-index:0; opacity:.22; mix-blend-mode:overlay; background-image:var(--grain); background-size:220px; }
+.nava-old > main, .nava-old > .nava-closing { position:relative; z-index:1; }
+.nava-old h1,.nava-old h2,.nava-old h3 { font-family:var(--font-display); font-weight:300; letter-spacing:.4px; font-style:normal; margin:0; }
+.nava-old .nava-dash { font-family:var(--font-body); }
+.nava-old h1 { font-size:84px; line-height:1; }
+.nava-old h2 { font-size:48px; line-height:1.08; }
+.nava-old p { margin:0; font-size:15px; line-height:1.85; }
+.nava-old a { text-decoration:none; }
+.nava-old .nava-container { width:min(1200px,calc(100% - 96px)); margin-inline:auto; }
+.nava-old .nava-label { display:block; font-size:12px; font-weight:500; letter-spacing:3.5px; text-transform:uppercase; margin-bottom:22px; line-height:1.65; }
+.nava-old .nava-grain { position:relative; isolation:isolate; overflow:hidden; }
+.nava-old .nava-grain::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:0; mix-blend-mode:overlay; opacity:.32; background-image:var(--grain); background-size:220px; }
+.nava-old .nava-grain > * { position:relative; z-index:1; }
+.nava-old .nava-hero { display:grid; grid-template-columns:1.08fr 1fr; gap:64px; padding-top:164px; padding-bottom:112px; align-items:center; }
+.nava-old .nava-hero h1 { font-size:clamp(56px,5.6vw,76px); }
+.nava-old .nava-hero .nava-label { font-weight:600; font-size:18px; letter-spacing:6px; color:var(--mint); margin-bottom:28px; }
+.nava-old .nava-hero h1 span { color:var(--mint); white-space:nowrap; }
+.nava-old .nava-hero-spacer { min-height:320px; }
+.nava-old .nava-lead { color:var(--soft); font-size:17px; margin-top:30px; max-width:530px; }
+.nava-old .nava-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+.nava-old .nava-button { background:var(--mint); color:var(--deep); border:1px solid transparent; height:auto; min-height:48px; padding:13px 22px; border-radius:6px; font-weight:600; font-size:13px; }
+.nava-old .nava-button:hover { background:var(--mint-soft); }
+.nava-old .nava-button-outline { border-color:var(--hairline); background:transparent; color:var(--ice); }
+.nava-old .nava-button-outline:hover { background:var(--panel); border-color:var(--mint); }
+.nava-old .nava-button-dark { background:var(--deep); color:var(--ice); }
+.nava-old .nava-button-dark:hover { background:var(--navy); }
+.nava-old .nava-button-cyan { background:var(--cyan); }
+.nava-old .nava-figures { margin-top:0; display:grid; grid-template-columns:repeat(4,1fr); border-radius:20px; padding:40px 20px; color:#131D35; background:
+  radial-gradient(55% 80% at 100% 100%, rgba(63,217,232,0.26) 0%, rgba(63,217,232,0) 70%),
+  radial-gradient(45% 70% at 0% 0%, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0) 70%),
+  linear-gradient(135deg, #E2F5F3 0%, #C0E8E3 50%, #96D6CF 100%); }
+.nava-old .nava-figure { padding:0 26px; border-left:1px solid rgba(19,29,53,.18); }
+.nava-old .nava-figure:first-child { border-left:0; }
+.nava-old .nava-number { display:block; font-family:var(--font-display); font-size:48px; font-weight:400; line-height:1.2; margin-bottom:14px; }
+.nava-old .nava-figure p { font-size:13px; line-height:1.6; }
+.nava-old .nava-section { margin-top:100px; }
+.nava-old .nava-audiences { display:grid; grid-template-columns:1fr 1fr; }
+.nava-old .nava-audience { padding:64px max(40px,calc((100vw - 1200px)/2)); }
+.nava-old .nava-audience:first-child { padding-right:48px; }
+.nava-old .nava-audience:last-child { padding-left:48px; }
+.nava-old .nava-investors { color:var(--ice); background:radial-gradient(70% 80% at 0% 100%, rgba(30,227,162,0.22) 0%, rgba(30,227,162,0) 70%), linear-gradient(140deg, #0F5550 0%, #0B4246 55%, #08333A 100%); }
+.nava-old .nava-investors .nava-label { color:#5FF0B0; }
+.nava-old .nava-investors h2 { color:#FFFFFF; }
+.nava-old .nava-investors p, .nava-old .nava-investors .nava-benefits li { color:#CFE3E1; }
+.nava-old .nava-smes { background:radial-gradient(70% 80% at 100% 0%, rgba(63,217,232,0.14) 0%, rgba(63,217,232,0) 70%), linear-gradient(150deg, #22345C 0%, #1A2849 55%, #141F3A 100%); }
+.nava-old .nava-smes .nava-label { color:#3FD9E8; }
+.nava-old .nava-smes h2 { color:#FFFFFF; }
+.nava-old .nava-smes p, .nava-old .nava-smes .nava-benefits li { color:#B4BED3; }
+.nava-old .nava-audience p { margin-top:24px; }
+.nava-old .nava-benefits { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; margin:32px 0; padding:0; list-style:none; }
+.nava-old .nava-benefits li { padding:20px 0; font-size:13px; line-height:1.7; border-top:1px solid var(--hairline); }
+.nava-old .nava-investors .nava-benefits li { border-color:rgba(231,236,245,0.18); }
+.nava-old .nava-smes .nava-benefits li { border-color:rgba(231,236,245,0.14); }
+/* HOW IT WORKS — to remove: delete content.how and the section markup in Nava.tsx plus these rules. */
+.nava-old .nava-how { padding:0; margin-top:0; background:none; position:relative; z-index:5; }
+.nava-old .nava-how-card { border-radius:36px; padding:30px 64px 32px; text-align:center; background:
+  radial-gradient(45% 70% at 0% 0%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 70%),
+  radial-gradient(60% 90% at 100% 100%, rgba(30,227,162,0.32) 0%, rgba(30,227,162,0) 70%),
+  linear-gradient(120deg, #E1F3EB 0%, #C6EADB 40%, #9FDCC6 100%);
+  box-shadow:0 20px 60px rgba(5,37,44,0.25); }
+.nava-old .nava-how-label { color:#0FB57E; font-weight:600; }
+.nava-old .nava-how-title { color:#131D35; margin-top:2px; margin-bottom:0; }
+.nava-old .nava-how-flow { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 16px; max-width:1040px; margin:22px auto 0; align-items:stretch; }
+.nava-old .nava-how-step-wrap { display:flex; align-items:flex-start; gap:16px; }
+.nava-old .nava-how-arrow { flex:0 0 auto; margin-top:20px; font-family:var(--font-body); font-size:20px; line-height:1; color:#0FB57E; }
+.nava-old .nava-how-step { flex:1 1 auto; text-align:center; }
+.nava-old .nava-how-step::before { content:""; display:block; width:48px; height:2px; background:#131D35; opacity:0.35; margin:0 auto 10px; }
+.nava-old .nava-how-step-mid::before { width:48px; height:2px; background:#0FB57E; opacity:1; }
+.nava-old .nava-how-step h3 { margin:0; padding-top:0; border-top:none; font-family:var(--font-display); font-weight:300; font-size:24px; line-height:1.2; letter-spacing:0; color:#131D35; }
+.nava-old .nava-how-step-mid h3 { border-top:none; padding-top:0; color:#0FB57E; }
+.nava-old .nava-how-step p { margin:6px auto 0; max-width:30ch; font-family:var(--font-body); font-size:14px; line-height:1.6; color:#26345A; }
+@media (min-width:768px) {
+  .nava-old .nava-how { margin-top:-56px; }
+  /* Figures measure about 198px high: half the card plus 56px clearance. */
+  .nava-old .nava-audience { padding-bottom:156px; }
+  .nava-old .nava-how .nava-container { width:min(1560px,calc(100% - 96px)); }
+}
+/* MARKET FIGURES — remove this band and its desktop overlap/spacing overrides with content.figures and the markup in Nava.tsx. */
+.nava-old .nava-figures-band { height:0; position:relative; z-index:5; }
+.nava-old .nava-figures-band > .nava-figures { transform:translateY(-50%); }
+/* RISK ACCORDION — to remove: delete content.risk and the section markup in Nava.tsx plus these rules. */
+.nava-old .nava-risk { padding:100px 0; background:
+  radial-gradient(50% 80% at 0% 100%, rgba(30,227,162,0.12) 0%, rgba(30,227,162,0) 70%),
+  radial-gradient(40% 70% at 100% 0%, rgba(63,217,232,0.06) 0%, rgba(63,217,232,0) 70%),
+  linear-gradient(140deg, #0A3A3D 0%, #072F35 55%, #05252C 100%); }
+@media (min-width:768px) {
+  .nava-old .nava-risk { padding-top:156px; }
+}
+.nava-old .nava-risk-grid { display:grid; grid-template-columns:2fr 3fr; gap:64px; align-items:start; }
+.nava-old .nava-risk-label { color:#5FF0B0; font-weight:600; }
+.nava-old .nava-risk-title { color:#F2F6FA; }
+.nava-old .nava-risk-item { border:none; border-top:1px solid rgba(180,190,211,0.22); }
+.nava-old .nava-risk-item:last-child { border-bottom:1px solid rgba(180,190,211,0.22); }
+.nava-old .nava-risk-trigger { padding:22px 0; font-family:var(--font-body); font-weight:500; font-size:16px; color:#F2F6FA; }
+.nava-old .nava-risk-trigger:hover { text-decoration:none; }
+.nava-old .nava-risk-trigger svg { display:none; }
+.nava-old .nava-risk-plus { font-size:20px; line-height:1; color:#5FF0B0; transition:transform 0.2s ease; }
+.nava-old .nava-risk-trigger[data-state=open] .nava-risk-plus { transform:rotate(45deg); }
+.nava-old .nava-risk-content p { max-width:480px; font-size:14px; line-height:1.7; color:#B4BED3; }
+.nava-old .nava-backing-title { max-width:36ch; }
+.nava-old .nava-backing { margin-top:0; padding:88px 0; margin-bottom:0; background:
+  radial-gradient(50% 70% at 0% 0%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 70%),
+  radial-gradient(60% 90% at 100% 100%, rgba(30,227,162,0.26) 0%, rgba(30,227,162,0) 70%),
+  linear-gradient(160deg, #E5F1E8 0%, #CDE6D6 50%, #ADD8BF 100%); }
+.nava-old .nava-backing .nava-label { color:#0E7A57; }
+.nava-old .nava-backing .nava-backing-title, .nava-old .nava-backing-stats dt { color:#131D35; }
+.nava-old .nava-backing .nava-label { margin-bottom:22px; }
+.nava-old .nava-backing-grid { display:grid; grid-template-columns:3fr 2fr; gap:64px; margin-top:48px; }
+.nava-old .nava-backing-entries { display:grid; gap:40px; align-content:start; }
+.nava-old .nava-backing-entry { border-top:1px solid rgba(19,29,53,0.18); padding-top:28px; }
+.nava-old .nava-backing-logo { display:block; height:52px; width:auto; max-width:100%; } /* SAJIDA renders at 52px; BSV gets a taller box below because its letters are thinner */
+.nava-old .nava-backing-entry:last-child .nava-backing-logo { height:66px; }
+.nava-old .nava-backing-entry p { margin:20px 0 0; font-size:15px; line-height:1.75; font-weight:400; color:#26345A; }
+.nava-old .nava-backing-stats { margin:0; }
+.nava-old .nava-backing-stats div { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 0; border-top:1px solid rgba(19,29,53,0.18); }
+.nava-old .nava-backing-stats div:last-child { border-bottom:1px solid rgba(19,29,53,0.18); }
+.nava-old .nava-backing-stats dt { font-family:var(--font-display); font-size:44px; font-weight:400; line-height:1.1; white-space:nowrap; }
+.nava-old .nava-backing-stats dd { margin:0; font-size:14px; color:#26345A; text-align:right; }
+.nava-old .nava-band { background:radial-gradient(60% 100% at 100% 100%,var(--glow-mint),transparent 70%),var(--deep-gradient); padding:80px 0; }
+/* HIDDEN FOR NOW: "Join us" band styles (.nava-join, .nava-join-grid, .nava-join-single, .nava-routes, .nava-route) removed — see content.join in Nava.tsx to restore. */
+html:has(.nava-old) { scroll-behavior:smooth; }
+.nava-old .nava-closing { background:#0E1628; padding:56px 0 48px; scroll-margin-top:100px; }
+.nava-old .nava-contact-card { display:flex; align-items:center; justify-content:space-between; gap:32px; border-radius:14px; padding:32px 36px; border:1px solid rgba(95,240,176,0.18); background:
+  radial-gradient(60% 90% at 100% 100%, rgba(30,227,162,0.28) 0%, rgba(30,227,162,0) 70%),
+  linear-gradient(140deg, #0F5550 0%, #0B4246 55%, #08333A 100%); }
+.nava-old .nava-contact-label { display:block; font-size:12px; font-weight:500; letter-spacing:3.5px; text-transform:uppercase; color:#5FF0B0; margin-bottom:14px; }
+.nava-old .nava-contact-email { font-family:var(--font-body); font-weight:600; font-size:20px; line-height:1.4; color:#FFFFFF; user-select:text; }
+.nava-old .nava-contact-email:hover { text-decoration:underline; text-decoration-color:#5FF0B0; text-decoration-thickness:1px; text-underline-offset:6px; }
+.nava-old .nava-contact-button { background:#1EE3A2; color:#131D35; height:auto; min-height:48px; padding:14px 22px; border-radius:6px; font-weight:600; font-size:14px; white-space:nowrap; }
+.nava-old .nava-contact-button:hover { background:#8AF2CF; }
+.nava-old .nava-closing-line { margin-top:28px; font-size:11px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:#8F9AB5; }
+.nava-old a:focus-visible { outline:2px solid var(--cyan); outline-offset:5px; }
+@media (max-width:1100px) {
+ .nava-old h1 { font-size:64px; } .nava-old h2 { font-size:42px; }
+  .nava-old .nava-hero { gap:36px; }
+  /* Two-row figures measure up to 343px: reserve half plus 56px. */
+  .nava-old .nava-audience { padding-bottom:228px; }
+  .nava-old .nava-risk { padding-top:228px; }
+  .nava-old .nava-figures { grid-template-columns:repeat(2,1fr); gap:32px 0; } .nava-old .nava-figure:nth-child(3) { border-left:0; }
+}
+@media (max-width:767px) {
+  .nava-old .nava-hero-lines { opacity:0.5; }
+ .nava-old .nava-container { width:calc(100% - 40px); } .nava-old h1 { font-size:48px; } .nava-old h2 { font-size:38px; }
+  .nava-old .nava-hero { grid-template-columns:1fr; padding-top:120px; gap:40px; padding-bottom:96px; }
+  .nava-old .nava-hero .nava-label { font-size:15px; }
+  .nava-old .nava-hero h1 span { white-space:normal; }
+  .nava-old .nava-hero-spacer { display:none; }
+ .nava-old .nava-figures { grid-template-columns:1fr; padding:30px; gap:24px; }
+ .nava-old .nava-figure { border-left:0; border-top:1px solid rgba(19,29,53,.18); padding:24px 0 0; } .nava-old .nava-figure:first-child { border-top:0; padding-top:0; }
+  .nava-old .nava-section { margin-top:64px; }
+  .nava-old .nava-how { padding:0; margin-top:0; }
+  .nava-old .nava-figures-band { height:auto; padding:44px 0; background:
+    radial-gradient(70% 80% at 0% 100%, rgba(30,227,162,0.22) 0%, rgba(30,227,162,0) 70%),
+    linear-gradient(140deg, #0F5550 0%, #0B4246 55%, #08333A 100%); }
+  .nava-old .nava-figures-band > .nava-figures { transform:none; }
+  .nava-old .nava-how-card { border-radius:28px; padding:32px 20px; }
+  .nava-old .nava-how-flow { grid-template-columns:1fr; gap:0; max-width:none; }
+  .nava-old .nava-how-step-wrap { flex-direction:column; align-items:stretch; }
+  .nava-old .nava-how-arrow { align-self:center; margin:6px 0 14px; }
+  .nava-old .nava-how-step-wrap:not(:last-child) .nava-how-step { padding-bottom:22px; }
+  .nava-old .nava-how-arrow { font-size:0; line-height:0; }
+  .nava-old .nava-how-arrow::before { content:"↓"; font-size:20px; line-height:1; color:#0FB57E; }
+  .nava-old .nava-risk { padding:64px 0; }
+  .nava-old .nava-risk-grid { grid-template-columns:1fr; gap:36px; }
+ .nava-old .nava-audiences { grid-template-columns:1fr; } .nava-old .nava-audience,.nava-old .nava-audience:first-child,.nava-old .nava-audience:last-child { padding:48px 24px; }
+  .nava-old .nava-backing { margin-top:0; padding:56px 0; margin-bottom:0; }
+  .nava-old .nava-backing-grid { grid-template-columns:1fr; gap:48px; margin-top:36px; }
+  .nava-old .nava-backing-logo { height:44px; }
+ .nava-old .nava-band { padding:56px 0; } /* kept for the hidden "Join us" band */
+  .nava-old .nava-closing { padding:40px 0 36px; }
+  .nava-old .nava-contact-card { flex-direction:column; align-items:flex-start; gap:20px; padding:24px; }
+  .nava-old .nava-contact-email { font-size:16px; }
+  .nava-old .nava-backing-entry:last-child .nava-backing-logo { height:56px; }
+}

@@ -24,3 +24,6 @@
 
 - [x] Promote the updated Services page to /services, archive the old page at /services-old and redirect the draft address without publishing.
 - [x] Verify both versions, route metadata, navigation, anchors and program behavior at 1280/768/390, then commit and report the prior restore point.
+
+- [x] Archive original NAVA unchanged at /nava-old and rebuild /nava with BSV open-layout styling, sample deals and restored forms.
+- [x] Verify archive, navigation, Services link, responsive layouts and form validation without submitting enquiries or publishing.
