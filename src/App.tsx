@@ -9,6 +9,7 @@ import Index from "./pages/Index.tsx";
 
 const About = lazy(() => import("./pages/About.tsx"));
 const Services = lazy(() => import("./pages/Services.tsx"));
+const ServicesNew = lazy(() => import("./pages/ServicesNew.tsx"));
 const Portfolio = lazy(() => import("./pages/Portfolio.tsx"));
 const Team = lazy(() => import("./pages/Team.tsx"));
 const Insights = lazy(() => import("./pages/Insights.tsx"));
@@ -28,6 +29,7 @@ const AnimatedRoutes = () => {
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services-new" element={<ServicesNew />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/team" element={<Team />} />
           <Route path="/insights" element={<Insights />} />

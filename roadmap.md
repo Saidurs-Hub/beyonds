@@ -15,3 +15,6 @@
 
 - [x] Restore the retained Nava route and standard desktop/mobile navigation without changing page design or the Investments bridge.
 - [x] Verify Nava on desktop/mobile, single-line desktop navigation, and report palette differences without publishing.
+
+- [x] Build unlinked /services-new draft with supplied sections, sample deals, dialogs and validated investment forms.
+- [x] Verify existing Services unchanged, draft at 1280/768/390, interactions and stored submission, then commit without publishing.
