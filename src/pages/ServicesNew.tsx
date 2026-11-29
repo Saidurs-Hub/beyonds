@@ -75,7 +75,7 @@ const ServicesNew = () => {
                     <span className="text-xs text-service-lavender/50 transition-colors group-hover:text-service-lavender/80">0{index + 1}</span>
                     <span className="text-[10px] font-medium uppercase tracking-[0.18em] underline-offset-2 transition-all group-hover:underline sm:text-xs">{stage}</span>
                   </a>
-                  {index < stageLabels.length - 1 && <ArrowDownRight className="h-4 w-4 text-service-lavender/40" aria-hidden="true" />}
+                  {index === 0 && <ArrowDownRight className="h-4 w-4 text-service-lavender/40" aria-hidden="true" />}
                 </div>
               ))}
             </div>
