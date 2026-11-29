@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, BarChart3, Leaf, Rocket } from "lucide-react";
+import { ArrowUpRight, BarChart3, Leaf, Rocket } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import ScrollReveal from "@/components/ScrollReveal";
 import CountUp from "@/components/CountUp";
@@ -75,7 +75,6 @@ const ServicesNew = () => {
                     <span className="text-xs text-service-lavender/50 transition-colors group-hover:text-service-lavender/80">0{index + 1}</span>
                     <span className="text-[10px] font-medium uppercase tracking-[0.18em] underline-offset-2 transition-all group-hover:underline sm:text-xs">{stage}</span>
                   </a>
-                  {index === 0 && <ArrowDownRight className="h-4 w-4 text-service-lavender/40" aria-hidden="true" />}
                 </div>
               ))}
             </div>
