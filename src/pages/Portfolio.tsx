@@ -9,6 +9,7 @@ import cholporiLogo from "@/assets/portfolio-logos/cholpori.png";
 import shomvobLogo from "@/assets/portfolio-logos/shomvob.png";
 import brtlLogo from "@/assets/portfolio-logos/brtl.png";
 import shondhibazarLogo from "@/assets/portfolio-logos/shondhibazar.png";
+import myfuelpumpLogo from "@/assets/portfolio-logos/myfuelpump.png";
 
 const investments = [
   { company: "Relaxy", sector: "Healthcare", logo: relaxyLogo, website: "https://relaxy.com.bd/" },
@@ -17,6 +18,7 @@ const investments = [
   { company: "Shomvob Technologies Ltd.", sector: "HR-tech", logo: shomvobLogo, website: "https://shomvob.com/" },
   { company: "BD Recycle Technologies Limited (BRTL)", sector: "Clean-tech", logo: brtlLogo, website: "https://brtlcenter.com/", invertLogo: true },
   { company: "Shondhibazar", sector: "Agriculture", logo: shondhibazarLogo, website: "https://shondhibazar.com/" },
+  { company: "MyFuelPump", sector: "Energy", logo: myfuelpumpLogo, website: "https://myfuelpump.com/" },
 ];
 
 const sectors = [
