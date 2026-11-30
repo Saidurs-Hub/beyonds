@@ -27,7 +27,7 @@ const StatBlock = ({ stats }: { stats: readonly { value: string; label: string }
 export const services = [
   { id: "accelerate", number: "01", label: "Accelerate", icon: Rocket, name: "Acceleration & Investment Readiness", description: "Acceleration, technical assistance and tailored funding for investment-ready early-stage enterprises.", programs: ["Climate Innovation Fund (CIF)", "Orange Corners Innovation Fund (OCIF)", "Biniyog Briddhi (BB)", "Transform"], stats: [{ value: "$3.8mn+", label: "Largest accelerator in Bangladesh" }, { value: "1,700+", label: "Jobs created" }, { value: "73", label: "Companies financed" }] },
   { id: "invest", number: "02", label: "Invest", icon: BarChart3, name: "Investments & Advisory", description: "Investment and advisory support for early-stage enterprises through funds and syndicated deals.", programs: ["BSV", "NAVA Capital Network"], stats: [{ value: "$200K", label: "Sponsor fund mandate" }, { value: "$2.5mn", label: "Commitments raised" }, { value: "$500K", label: "Deployed to startups" }] },
-  { id: "insights", number: "03", label: "Insights", icon: Leaf, name: "Knowledge & Insights", description: "Research and ecosystem mapping that informs founders, investors and partners.", programs: ["USAID", "RMG", "OCIF Ecosystem Mapping"], stats: [] },
+  { id: "insights", number: "03", label: "Insights", icon: Leaf, name: "Knowledge & Insights", description: "Research and ecosystem mapping that informs founders, investors and partners.", programs: ["Access to Finance Landscape and Inclusive Development (AFLID)", "RMG & Textile Sector Challenge Fund", "Ecosystem Mapping & Study"], stats: [] },
 ];
 
 const titleLines = [["Acceleration &", "Investment Readiness"], ["Investments", "& Advisory"], ["Knowledge", "& Insights"]];
@@ -35,7 +35,7 @@ export const servicesMetadata = {
   title: "Acceleration, Investments & Insights | Beyond S Ventures",
   description: "We accelerate, invest and advise early-stage enterprises across Bangladesh, backed by research and market insight.",
 };
-export const serviceProgramLink = (name: string) => name === "NAVA Capital Network" ? "/nava" : name === "Orange Corners Innovation Fund (OCIF)" ? "https://www.orangecorners.com/more-than-incubation/orange-corners-innovation-fund-ocif/" : null;
+export const serviceProgramLink = (name: string) => name === "NAVA Capital Network" ? "/nava" : services[2].programs.includes(name) ? "/insights?tab=research" : name === "Orange Corners Innovation Fund (OCIF)" ? "https://www.orangecorners.com/more-than-incubation/orange-corners-innovation-fund-ocif/" : null;
 
 const Services = () => {
   const [active, setActive] = useState<{ kind: "program"; name: string } | null>(null);
@@ -116,7 +116,7 @@ const Services = () => {
         <div className="mt-9 grid gap-4 md:grid-cols-3">{service.programs.map((name) => {
           const body = <><span className="flex-1 text-sm leading-6">{name}</span><ArrowUpRight className="mt-1 shrink-0 text-service-lavender" aria-hidden="true" /></>;
           const destination = serviceProgramLink(name);
-          return destination === "/nava" ? <Button key={name} asChild variant="ghost" className="service-card"><Link to={destination}>{body}</Link></Button> : destination ? <Button key={name} asChild variant="ghost" className="service-card"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button key={name} variant="ghost" className="service-card" onClick={() => setActive({ kind: "program", name })}>{body}</Button>;
+          return destination?.startsWith("/") ? <Button key={name} asChild variant="ghost" className="service-card"><Link to={destination}>{body}</Link></Button> : destination ? <Button key={name} asChild variant="ghost" className="service-card"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button key={name} variant="ghost" className="service-card" onClick={() => setActive({ kind: "program", name })}>{body}</Button>;
         })}</div>
         {service.stats.length > 0 && <StatBlock stats={service.stats} />}
           </section>

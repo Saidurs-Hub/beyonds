@@ -8,8 +8,11 @@ describe("Services program destinations", () => {
   it("keeps NAVA at /nava", () => {
     expect(serviceProgramLink("NAVA Capital Network")).toBe("/nava");
   });
-  it.each(["Climate Innovation Fund (CIF)", "Biniyog Briddhi (BB)", "Transform", "BSV", "USAID", "RMG", "OCIF Ecosystem Mapping"])("opens %s in a dialog instead of navigating", (name) => {
+  it.each(["Climate Innovation Fund (CIF)", "Biniyog Briddhi (BB)", "Transform", "BSV"])("opens %s in a dialog instead of navigating", (name) => {
     expect(serviceProgramLink(name)).toBeNull();
+  });
+  it.each(["Access to Finance Landscape and Inclusive Development (AFLID)", "RMG & Textile Sector Challenge Fund", "Ecosystem Mapping & Study"])("links %s to the Research tab", (name) => {
+    expect(serviceProgramLink(name)).toBe("/insights?tab=research");
   });
 });
 

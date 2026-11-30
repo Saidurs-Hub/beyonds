@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
 import ScrollReveal from "@/components/ScrollReveal";
 import BlogCard from "@/components/BlogCard";
@@ -41,7 +42,10 @@ const tabs = [
 type TabId = (typeof tabs)[number]["id"];
 
 const Insights = () => {
-  const [activeTab, setActiveTab] = useState<TabId>("blog");
+  const [searchParams] = useSearchParams();
+  const requestedTab = searchParams.get("tab") === "research" ? "research" : "blog";
+  const [activeTab, setActiveTab] = useState<TabId>(requestedTab);
+  useEffect(() => { setActiveTab(requestedTab); }, [requestedTab]);
 
   return (
     <PageLayout
