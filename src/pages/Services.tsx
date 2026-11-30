@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BarChart3, Leaf, Plus, Rocket } from "lucide-react";
+import { BarChart3, Leaf, Rocket } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import ScrollReveal from "@/components/ScrollReveal";
 import CountUp from "@/components/CountUp";
@@ -117,8 +117,7 @@ const Services = () => {
           <p className="service-program-label">Programs</p>
           <div className="service-program-links">{service.programs.map((name, programIndex) => {
           const destination = serviceProgramLink(name);
-          const ProgramIcon = destination ? ArrowUpRight : Plus;
-          const body = <><span className="service-program-name">{name}</span>{" "}<ProgramIcon className="service-program-icon" aria-hidden="true" /></>;
+          const body = <span className="service-program-name">{name}</span>;
           return <Fragment key={name}>
             {programIndex > 0 && <span className="service-program-dot" aria-hidden="true"> · </span>}
             {destination?.startsWith("/") ? <Button asChild variant="ghost" className="service-program-link"><Link to={destination}>{body}</Link></Button> : destination ? <Button asChild variant="ghost" className="service-program-link"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button variant="ghost" className="service-program-link" onClick={() => setActive({ kind: "program", name })}>{body}</Button>}
