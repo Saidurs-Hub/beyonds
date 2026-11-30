@@ -35,3 +35,6 @@
 
 - [x] Restore the 77dfa92 header geometry while retaining only the purple scrolled background and anchor clearance.
 - [x] Compare original, new top and new scrolled bounding boxes on five pages at three widths; run tests/build and commit without publishing.
+
+- [x] Redesign only NAVA with editorial full-width bands, original line art, process tabs, count-up figures and restored investment forms.
+- [x] Verify three widths, validation without enquiries, archive and header unchanged; commit without publishing.

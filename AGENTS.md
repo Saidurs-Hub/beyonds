@@ -14,3 +14,5 @@
 - Style the scrolled header bar and the mobile menu beneath it with the `--site-header-solid` token only, so the bar's purple stays independent of the page gradient tokens.
 - NAVA investment forms reuse the restored ServicesNewForm and servicesNewForms helpers with the existing submit-inquiry function; include form type, investor type and phone in the message because the handler persists only its original fields.
 - Keep NAVA sample deals in navaDealsSample and investment limits in navaInvestmentOptions so content replacement and rule tests remain independent of rendering.
+
+- Keep NAVA process tabs, range-counting numerals and reduced-motion reveals local to Nava, with semantic band tokens scoped to its stylesheet, so interactive editorial styling cannot affect the shared header or other pages.
