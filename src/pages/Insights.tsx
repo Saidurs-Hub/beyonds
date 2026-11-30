@@ -34,16 +34,19 @@ const studies = [
   },
 ];
 
-const tabs = [
-  { id: "blog", label: "Blog" },
+export const tabs = [
   { id: "research", label: "Research" },
+  { id: "blog", label: "Blog" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
 
+export const insightsTabFor = (value: string | null): TabId =>
+  value === "blog" ? "blog" : "research";
+
 const Insights = () => {
   const [searchParams] = useSearchParams();
-  const requestedTab = searchParams.get("tab") === "research" ? "research" : "blog";
+  const requestedTab = insightsTabFor(searchParams.get("tab"));
   const [activeTab, setActiveTab] = useState<TabId>(requestedTab);
   useEffect(() => { setActiveTab(requestedTab); }, [requestedTab]);
 
