@@ -1,30 +1,24 @@
 /* Every NAVA treatment is local. The shared header and archived page are untouched. */
 .nava-page {
- --nava-purple:318 33.333333% 23.529412%;
- --nava-gradient:linear-gradient(125deg,hsl(var(--page-maroon)),hsl(var(--nava-purple)) 50%,hsl(var(--page-blue-purple)));
+ /* Transparent sections share PageLayout's continuous Services gradient. */
  color:hsl(var(--service-paper)); letter-spacing:0; font-family:var(--font-body);
 }
 .nava-page-container { max-width:1280px; margin-inline:auto; padding-inline:80px; }
 .nava-page h1,.nava-page h2 { font-family:var(--font-display); font-weight:300; line-height:1.08; letter-spacing:0; }
-.nava-page h1 { font-size:72px; max-width:620px; }
+.nava-page h1 { font-size:72px; max-width:800px; }
 .nava-page h2 { font-size:56px; margin-bottom:32px; }
 .nava-page h2 span { color:hsl(var(--service-lavender)); }
 .nava-page h3 { font-family:var(--font-body); font-size:22px; line-height:1.35; font-weight:500; letter-spacing:0; }
 .nava-page p { font-size:17px; line-height:1.8; color:hsl(var(--service-paper) / .8); }
-.nava-hero-band { background:var(--nava-gradient); }
-.nava-page-hero { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:36px; padding:176px 0 60px; }
+.nava-page-hero { padding:176px 0 80px; }
+.nava-hero-copy { max-width:800px; }
 .nava-page .nava-eyebrow { font-size:12px; text-transform:uppercase; color:hsl(var(--service-lavender)); font-weight:500; line-height:1.5; margin-bottom:24px; }
-.nava-hero-description { max-width:490px; margin-top:28px; }
+.nava-hero-description { max-width:620px; margin-top:28px; }
 .nava-main-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
 .nava-page .nava-main-action,.nava-dialog .nava-main-action,.nava-dialog .nava-form-action { min-height:48px; padding:12px 22px; height:auto; background:hsl(var(--service-paper)); color:hsl(var(--page-maroon-deep)); border-radius:4px; white-space:normal; }
 .nava-page .nava-main-action:hover,.nava-dialog .nava-main-action:hover,.nava-dialog .nava-form-action:hover { background:hsl(var(--service-lavender)); }
 .nava-page .nava-main-action-outline { background:transparent; border-color:hsl(var(--service-lavender) / .5); color:hsl(var(--service-paper)); }
 .nava-page .nava-main-action-outline:hover { background:hsl(var(--service-paper) / .06); }
-.nava-capital-art { display:block; width:100%; height:auto; aspect-ratio:560/480; overflow:visible; }
-.nava-art-line,.nava-art-faint { stroke:hsl(var(--service-lavender)); }
-.nava-art-faint { opacity:.27; }
-/* Gold hairlines are the explicitly requested illustration exception to numeral-only gold. */
-.nava-art-gold { stroke:hsl(var(--blog-stat-gold)); }
 .nava-plain-figures { display:grid; grid-template-columns:1.4fr .85fr 1.2fr; gap:36px; padding:36px 0 48px; border-top:1px solid hsl(var(--service-lavender) / .25); }
 .nava-plain-figures dt { color:hsl(var(--blog-stat-gold)); font-family:var(--font-display); font-weight:300; font-size:42px; line-height:1.25; font-variant-numeric:tabular-nums; }
 .nava-plain-figures dd { margin:12px 0 0; font-size:13px; line-height:1.7; color:hsl(var(--service-paper) / .75); max-width:240px; }
@@ -32,9 +26,8 @@
 .nava-count > span { grid-area:1/1; }
 .nava-count-reserve { visibility:hidden; }
 .nava-page-section { padding:104px 0; scroll-margin-top:110px; }
-.nava-band-gradient { background:var(--nava-gradient); }
-.nava-band-purple { background:linear-gradient(120deg,hsl(var(--nava-purple)),hsl(var(--nava-purple)) 65%,hsl(var(--page-maroon-deep))); }
-.nava-band-deep { background:hsl(var(--page-maroon-deep)); }
+.nava-page-section { position:relative; }
+.nava-page-section::before { content:""; position:absolute; top:0; left:max(80px,calc((100% - 1120px) / 2)); right:max(80px,calc((100% - 1120px) / 2)); height:1px; background:hsl(var(--service-lavender) / .12); }
 .nava-editorial-split { display:grid; grid-template-columns:.9fr 1.15fr; gap:88px; align-items:start; }
 .nava-sticky-intro { position:sticky; top:132px; }
 .nava-sticky-intro > p { max-width:355px; }
@@ -103,7 +96,7 @@
 .nava-deal-synopsis { font-size:14px; line-height:1.8; }
 @media(max-width:1023px) {
  .nava-page-container { padding-inline:48px; }
- .nava-page-hero { grid-template-columns:1.1fr 1fr; gap:24px; }
+ .nava-page-section::before { left:48px; right:48px; }
  .nava-page h1 { font-size:56px; }
  .nava-page h2 { font-size:44px; }
  .nava-plain-figures { grid-template-columns:1.2fr .85fr 1.25fr; gap:24px; }
@@ -121,11 +114,11 @@
 }
 @media(max-width:767px) {
  .nava-page-container { padding-inline:24px; }
- .nava-page-hero { padding:144px 0 32px; grid-template-columns:1fr; gap:32px; }
+ .nava-page-hero { padding:144px 0 56px; }
+ .nava-page-section::before { left:24px; right:24px; }
  .nava-page h1 { font-size:52px; }
  .nava-page h2 { font-size:40px; margin-bottom:24px; }
  .nava-page h3 { font-size:22px; }
- .nava-capital-art { max-width:400px; margin-inline:auto; }
  .nava-plain-figures { grid-template-columns:1fr; gap:28px; padding:28px 0 40px; }
  .nava-plain-figures dt { font-size:40px; }
  .nava-plain-figures dd { max-width:none; margin-top:8px; }
