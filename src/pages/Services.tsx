@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BarChart3, Leaf, Rocket } from "lucide-react";
+import { ArrowUpRight, BarChart3, Leaf, Plus, Rocket } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import ScrollReveal from "@/components/ScrollReveal";
 import CountUp from "@/components/CountUp";
@@ -113,9 +113,10 @@ const Services = () => {
                 <p className="mt-7 max-w-md text-sm leading-7 text-service-paper/65">{service.description}</p>
               </div>
             </div>
-        <div className="mt-9 grid gap-4 md:grid-cols-3">{service.programs.map((name) => {
-          const body = <><span className="flex-1 text-sm leading-6">{name}</span><ArrowUpRight className="mt-1 shrink-0 text-service-lavender" aria-hidden="true" /></>;
+        <div className="mt-9 service-program-list">{service.programs.map((name, programIndex) => {
           const destination = serviceProgramLink(name);
+          const ProgramIcon = destination ? ArrowUpRight : Plus;
+          const body = <><span className="service-program-index" aria-hidden="true">{String(programIndex + 1).padStart(2, "0")}</span><span className="service-program-name">{name}</span><ProgramIcon className="service-program-arrow" aria-hidden="true" /></>;
           return destination?.startsWith("/") ? <Button key={name} asChild variant="ghost" className="service-card"><Link to={destination}>{body}</Link></Button> : destination ? <Button key={name} asChild variant="ghost" className="service-card"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button key={name} variant="ghost" className="service-card" onClick={() => setActive({ kind: "program", name })}>{body}</Button>;
         })}</div>
         {service.stats.length > 0 && <StatBlock stats={service.stats} />}
