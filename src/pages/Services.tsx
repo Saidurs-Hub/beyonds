@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BarChart3, Leaf, Plus, Rocket } from "lucide-react";
@@ -113,12 +113,17 @@ const Services = () => {
                 <p className="mt-7 max-w-md text-sm leading-7 text-service-paper/65">{service.description}</p>
               </div>
             </div>
-        <div className="mt-9 service-program-list">{service.programs.map((name, programIndex) => {
+        <div className="mt-9 service-programs">
+          <p className="service-program-label">Programs</p>
+          <div className="service-program-links">{service.programs.map((name, programIndex) => {
           const destination = serviceProgramLink(name);
           const ProgramIcon = destination ? ArrowUpRight : Plus;
-          const body = <><span className="service-program-index" aria-hidden="true">{String(programIndex + 1).padStart(2, "0")}</span><span className="service-program-name">{name}</span><ProgramIcon className="service-program-arrow" aria-hidden="true" /></>;
-          return destination?.startsWith("/") ? <Button key={name} asChild variant="ghost" className="service-card"><Link to={destination}>{body}</Link></Button> : destination ? <Button key={name} asChild variant="ghost" className="service-card"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button key={name} variant="ghost" className="service-card" onClick={() => setActive({ kind: "program", name })}>{body}</Button>;
-        })}</div>
+          const body = <><span className="service-program-name">{name}</span>{" "}<ProgramIcon className="service-program-icon" aria-hidden="true" /></>;
+          return <Fragment key={name}>
+            {programIndex > 0 && <span className="service-program-dot" aria-hidden="true"> · </span>}
+            {destination?.startsWith("/") ? <Button asChild variant="ghost" className="service-program-link"><Link to={destination}>{body}</Link></Button> : destination ? <Button asChild variant="ghost" className="service-program-link"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button variant="ghost" className="service-program-link" onClick={() => setActive({ kind: "program", name })}>{body}</Button>}
+          </Fragment>;
+        })}</div></div>
         {service.stats.length > 0 && <StatBlock stats={service.stats} />}
           </section>
         </ScrollReveal>;

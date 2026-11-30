@@ -1,15 +1,14 @@
-/* Services-scoped program cards, stats and dialogs, isolated from the archived page. */
+/* Services-scoped program links, stats and dialogs, isolated from the archived page. */
 .services-page, .services-page-dialog { color: hsl(var(--service-paper)); letter-spacing: 0; }
-.services-page .service-program-list { display: flex; flex-direction: column; }
-.services-page .service-card { position: relative; display: flex; width: 100%; min-height: 60px; height: auto; gap: 18px; white-space: normal; text-align: left; justify-content: flex-start; align-items: center; border: 0; border-bottom: 1px solid hsl(var(--service-lavender) / .22); background: transparent; color: hsl(var(--service-paper) / .88); padding: 12px 0; border-radius: 0; font-family: var(--font-body); font-weight: 400; transition: color 220ms ease, border-color 220ms ease; }
-.services-page .service-card:first-child { border-top: 1px solid hsl(var(--service-lavender) / .22); }
-.services-page .service-card::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; background: hsl(var(--service-maroon)); transform: scaleX(0); transform-origin: left; transition: transform 240ms ease; }
-.services-page .service-card:hover, .services-page .service-card:focus-visible { background: transparent; color: hsl(var(--service-paper)); border-color: hsl(var(--service-maroon)); }
-.services-page .service-card:hover::after, .services-page .service-card:focus-visible::after { transform: scaleX(1); }
-.services-page .service-program-index { flex: 0 0 24px; font-size: 12px; color: hsl(var(--service-lavender) / .65); }
-.services-page .service-program-name { flex: 1; min-width: 0; font-size: 18px; line-height: 1.5; overflow-wrap: break-word; }
-.services-page .service-card .service-program-arrow { flex-shrink: 0; width: 16px; height: 16px; margin-right: 4px; color: hsl(var(--service-lavender)); transition: transform 220ms ease; }
-.services-page .service-card:hover .service-program-arrow, .services-page .service-card:focus-visible .service-program-arrow { transform: translateX(4px); }
+.services-page .service-program-label { margin-bottom: 8px; font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: .16em; color: hsl(var(--service-lavender) / .65); }
+.services-page .service-program-links { font-family: var(--font-body); font-size: 17px; line-height: 2; overflow-wrap: break-word; }
+.services-page .service-program-link { display: inline; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; white-space: normal; text-align: left; font: inherit; color: hsl(var(--service-paper) / .85); transition: color 220ms ease; }
+.services-page .service-program-link:hover, .services-page .service-program-link:focus-visible { background: transparent; color: hsl(var(--service-paper)); }
+.services-page .service-program-name { background-image: linear-gradient(hsl(var(--service-maroon)), hsl(var(--service-maroon))); background-position: left bottom; background-repeat: no-repeat; background-size: 0% 1px; transition: background-size 220ms ease; }
+.services-page .service-program-link:hover .service-program-name, .services-page .service-program-link:focus-visible .service-program-name { background-size: 100% 1px; }
+.services-page .service-program-link .service-program-icon { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; transition: transform 220ms ease; }
+.services-page .service-program-link:hover .service-program-icon, .services-page .service-program-link:focus-visible .service-program-icon { transform: translateX(2px); }
+.services-page .service-program-dot { margin: 0 12px; color: hsl(var(--service-lavender) / .65); }
 .services-page .service-stat { min-height: 156px; padding: 28px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; }
 .services-page .service-stat-value { display: grid; width: fit-content; font-family: var(--font-body); font-weight: 500; font-size: 44px; line-height: 1.15; color: hsl(var(--blog-stat-gold)); white-space: nowrap; }
 .services-page .service-stat-value > span { grid-area: 1 / 1; }
@@ -24,14 +23,12 @@
   .services-page .service-stat { padding: 22px; }
 }
 @media (max-width: 639px) {
-  .services-page .service-card { min-height: 52px; gap: 12px; padding: 12px 0; }
-  .services-page .service-program-index { flex-basis: 20px; }
-  .services-page .service-program-name { font-size: 17px; line-height: 1.4; }
+  .services-page .service-program-links { font-size: 16px; }
   .services-page .service-stat { min-height: 136px; }
   .services-page .service-stat-value { font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.services-page) { scroll-behavior: auto; }
-  .services-page .service-card, .services-page .service-card::after, .services-page .service-card .service-program-arrow { transition: none; }
+  .services-page .service-program-link, .services-page .service-program-name, .services-page .service-program-link .service-program-icon { transition: none; }
   .services-page *, .services-page *::after, .services-page-dialog * { scroll-behavior: auto; animation: none; transition: none; }
 }
