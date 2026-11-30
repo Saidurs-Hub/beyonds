@@ -24,32 +24,57 @@ const AnimatedStat = ({ value, label }: { value: string; label: string }) => {
 };
 const StatBlock = ({ stats }: { stats: readonly { value: string; label: string }[] }) => <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">{stats.map((stat) => <AnimatedStat key={stat.label} {...stat} />)}</div>;
 
-const services = [
-  { id: "build", number: "01", label: "Build", icon: Leaf, name: "Venture Building", description: "Scaling innovative solutions that advance climate resilience in Bangladesh: agriculture, water, and food security.", programs: ["Orange Corners Access to Finance", "Orange Corners Innovation Fund", "Climate Innovation Fund"], stats: [{ value: "12,000+", label: "Farmers impacted" }, { value: "$350K+", label: "Mobilized under CIF 1" }, { value: "15", label: "Enterprises supported" }] },
-  { id: "accelerate", number: "02", label: "Accelerate", icon: Rocket, name: "Venture Acceleration", description: "Equipping early-stage entrepreneurs with the resources to build sustainable, investment-ready enterprises through acceleration, technical assistance, and tailored funding.", programs: ["Orange Corners Innovation Fund"], stats: [{ value: "$3.8mn+", label: "Largest accelerator in Bangladesh" }, { value: "1,700+", label: "Jobs created" }, { value: "73", label: "Companies financed" }] },
-  { id: "invest", number: "03", label: "Invest", icon: BarChart3, name: "Fund Management and Capital", description: "Deploying flexible capital through funds and syndicated deals, with equity, quasi-equity and performance-linked debt, to drive commercial returns with measurable impact.", programs: ["Beyonder Fund", "NAVA Capital Network"], stats: [{ value: "$200K", label: "Sponsor fund mandate" }, { value: "$2.5mn", label: "Commitments raised" }, { value: "$500K", label: "Deployed to startups" }] },
+export const services = [
+  { id: "accelerate", number: "01", label: "Accelerate", icon: Rocket, name: "Acceleration & Investment Readiness", description: "Acceleration, technical assistance and tailored funding for investment-ready early-stage enterprises.", programs: ["Climate Innovation Fund (CIF)", "Orange Corners Innovation Fund (OCIF)", "Biniyog Briddhi (BB)", "Transform"], stats: [{ value: "$3.8mn+", label: "Largest accelerator in Bangladesh" }, { value: "1,700+", label: "Jobs created" }, { value: "73", label: "Companies financed" }] },
+  { id: "invest", number: "02", label: "Invest", icon: BarChart3, name: "Investments & Advisory", description: "Investment and advisory support for early-stage enterprises through funds and syndicated deals.", programs: ["BSV", "NAVA Capital Network"], stats: [{ value: "$200K", label: "Sponsor fund mandate" }, { value: "$2.5mn", label: "Commitments raised" }, { value: "$500K", label: "Deployed to startups" }] },
+  { id: "insights", number: "03", label: "Insights", icon: Leaf, name: "Knowledge & Insights", description: "Research and ecosystem mapping that informs founders, investors and partners.", programs: ["USAID", "RMG", "OCIF Ecosystem Mapping"], stats: [] },
 ];
 
-const stageLabels = ["Build", "Accelerate", "Invest"];
-const stageIds = ["build", "accelerate", "invest"];
-const titleLines = [["Venture", "Building"], ["Venture", "Acceleration"], ["Fund Management", "and Capital"]];
+const titleLines = [["Acceleration &", "Investment Readiness"], ["Investments", "& Advisory"], ["Knowledge", "& Insights"]];
+export const servicesMetadata = {
+  title: "Acceleration, Investments & Insights | Beyond S Ventures",
+  description: "We accelerate, invest and advise early-stage enterprises across Bangladesh, backed by research and market insight.",
+};
+export const serviceProgramLink = (name: string) => name === "NAVA Capital Network" ? "/nava" : name === "Orange Corners Innovation Fund (OCIF)" ? "https://www.orangecorners.com/more-than-incubation/orange-corners-innovation-fund-ocif/" : null;
 
 const Services = () => {
   const [active, setActive] = useState<{ kind: "program"; name: string } | null>(null);
   useEffect(() => {
     const originalTitle = document.title;
-    const pageTitle = "Services | Beyond S Ventures";
+    const pageTitle = servicesMetadata.title;
     document.title = pageTitle;
+    const metadata = [
+      ["name", "description", servicesMetadata.description],
+      ["property", "og:title", pageTitle],
+      ["property", "og:description", servicesMetadata.description],
+      ["name", "twitter:title", pageTitle],
+      ["name", "twitter:description", servicesMetadata.description],
+    ].map(([attribute, key, value]) => {
+      const existing = document.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      const element = existing ?? document.createElement("meta");
+      const previous = element.getAttribute("content");
+      element.setAttribute(attribute, key);
+      element.setAttribute("content", value);
+      if (!existing) document.head.appendChild(element);
+      return { element, previous, created: !existing };
+    });
     // Keep the route-specific title if the preview host reapplies app-level metadata.
     const titleObserver = new MutationObserver(() => { if (document.title !== pageTitle) document.title = pageTitle; });
     const titleNode = document.querySelector("title");
     if (titleNode) titleObserver.observe(titleNode, { childList: true, subtree: true, characterData: true });
-    return () => { titleObserver.disconnect(); document.title = originalTitle; };
+    return () => {
+      titleObserver.disconnect(); document.title = originalTitle;
+      metadata.forEach(({ element, previous, created }) => {
+        if (created) element.remove();
+        else if (previous === null) element.removeAttribute("content");
+        else element.setAttribute("content", previous);
+      });
+    };
   }, []);
   return <PageLayout
     gradient="services"
     title="Services"
-    subtitle="Ignite ventures that last. We build, accelerate and finance early-stage enterprises across Bangladesh, from first idea to investor-ready growth."
+    subtitle={servicesMetadata.description}
     heroImage={servicesHero}
     heroAlt="Lettuce field with mountains in the background"
   >
@@ -58,16 +83,16 @@ const Services = () => {
         <section className="grid gap-10 border-y border-service-lavender/15 py-10 md:grid-cols-[0.8fr_1.2fr] md:items-end md:py-14">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-service-lavender/60">How we work</p>
-            <h2 className="mt-4 text-4xl font-light leading-tight text-service-paper md:text-6xl">Capital for every<br /><span className="text-service-lavender">stage of growth.</span></h2>
+            <h2 className="mt-4 text-4xl font-light leading-tight text-service-paper md:text-6xl">Support for every<br /><span className="text-service-lavender">stage of growth.</span></h2>
           </div>
           <div>
-            <p className="max-w-xl text-sm leading-7 text-service-paper/65 md:text-base">Our three services form one connected pathway: building new ventures, accelerating them to investment readiness, and investing in them through funds and syndicated deals.</p>
+            <p className="max-w-xl text-sm leading-7 text-service-paper/65 md:text-base">Our three services bring together acceleration and investment readiness, investments and advisory, and knowledge and insights.</p>
             <div className="mt-8 flex items-center justify-between border-t border-service-lavender/20 pt-5">
-              {stageLabels.map((stage, index) => (
-                <div key={stage} className="flex flex-1 items-center justify-center gap-3 sm:gap-4">
-                  <a href={`#${stageIds[index]}`} className="group flex items-center gap-2 text-service-paper/70 transition-colors hover:text-service-paper">
+              {services.map((service, index) => (
+                <div key={service.id} className="flex flex-1 items-center justify-center gap-3 sm:gap-4">
+                  <a href={`#${service.id}`} className="group flex items-center gap-2 text-service-paper/70 transition-colors hover:text-service-paper">
                     <span className="text-xs text-service-lavender/50 transition-colors group-hover:text-service-lavender/80">0{index + 1}</span>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] underline-offset-2 transition-all group-hover:underline sm:text-xs">{stage}</span>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] underline-offset-2 transition-all group-hover:underline sm:text-xs">{service.label}</span>
                   </a>
                 </div>
               ))}
@@ -90,9 +115,10 @@ const Services = () => {
             </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">{service.programs.map((name) => {
           const body = <><span className="flex-1 text-sm leading-6">{name}</span><ArrowUpRight className="mt-1 shrink-0 text-service-lavender" aria-hidden="true" /></>;
-          return name === "NAVA Capital Network" ? <Button key={name} asChild variant="ghost" className="service-card"><Link to="/nava">{body}</Link></Button> : name === "Orange Corners Innovation Fund" ? <Button key={name} asChild variant="ghost" className="service-card"><a href="https://www.orangecorners.com/more-than-incubation/orange-corners-innovation-fund-ocif/" target="_blank" rel="noopener noreferrer" aria-label="Orange Corners Innovation Fund (opens in a new tab)">{body}</a></Button> : name === "Orange Corners Access to Finance" ? <Button key={name} asChild variant="ghost" className="service-card"><a href="https://www.orangecorners.com/country/bangladesh/" target="_blank" rel="noopener noreferrer" aria-label="Orange Corners Access to Finance (opens in a new tab)">{body}</a></Button> : <Button key={name} variant="ghost" className="service-card" onClick={() => setActive({ kind: "program", name })}>{body}</Button>;
+          const destination = serviceProgramLink(name);
+          return destination === "/nava" ? <Button key={name} asChild variant="ghost" className="service-card"><Link to={destination}>{body}</Link></Button> : destination ? <Button key={name} asChild variant="ghost" className="service-card"><a href={destination} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in a new tab)`}>{body}</a></Button> : <Button key={name} variant="ghost" className="service-card" onClick={() => setActive({ kind: "program", name })}>{body}</Button>;
         })}</div>
-        <StatBlock stats={service.stats} />
+        {service.stats.length > 0 && <StatBlock stats={service.stats} />}
           </section>
         </ScrollReveal>;
       })}
