@@ -7,7 +7,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import ServicesNewForm from "@/components/ServicesNewForm";
 import useNavaMetadata from "@/hooks/useNavaMetadata";
 import { navaDealsSample, type NavaSampleDeal } from "@/data/navaDealsSample";
-import { navaInvestmentOptions } from "@/data/navaInvestmentOptions";
 import "./nava.css";
 
 // All page copy is isolated here. Deals and investment options have their own replaceable data.
@@ -58,7 +57,7 @@ export default function Nava() {
   const scrollAfterClose = useRef(false);
   const openForm = (formType: "syndicate" | "fund", investorType: "Individual" | "Institution" = "Individual") => setForm({ formType, investorType });
   const focusInvest = () => {
-    const section = document.getElementById("invest");
+    const section = document.getElementById("platform");
     section?.focus({ preventScroll: true });
     section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -69,7 +68,7 @@ export default function Nava() {
           <h1>{content.hero.title}</h1>
           <p className="nava-tagline">{content.hero.tagline}</p>
           <p className="nava-hero-description">{content.hero.description}</p>
-          <div className="nava-main-actions"><Button asChild className="nava-main-action"><a href="#invest">Invest<ArrowRight aria-hidden="true" /></a></Button><Button asChild variant="outline" className="nava-main-action nava-main-action-outline"><Link to="/contact">Fundraise<ArrowRight aria-hidden="true" /></Link></Button></div>
+          <div className="nava-main-actions"><Button asChild className="nava-main-action"><a href="#platform">Invest<ArrowRight aria-hidden="true" /></a></Button><Button asChild variant="outline" className="nava-main-action nava-main-action-outline"><Link to="/contact">Fundraise<ArrowRight aria-hidden="true" /></Link></Button></div>
         </section>
         <section className="nava-page-section">
           <SectionLabel number="01" label="Why NAVA" />
@@ -88,7 +87,7 @@ export default function Nava() {
           <ol className="nava-process">{content.steps.map((step, index) => <li key={step.title}><span className="nava-process-number">{String(index + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
           <p className="nava-process-note">{content.processNote}</p>
         </section>
-        <section className="nava-page-section">
+        <section className="nava-page-section" id="platform">
           <SectionLabel number="04" label="The platform" />
           <h2>The platform</h2>
           <div className="nava-open-columns">{content.platform.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.text}</p>{item.destination === "contact" ? <Button asChild variant="link" className="nava-text-action"><Link to="/contact">{item.action}<ArrowRight aria-hidden="true" /></Link></Button> : <TextAction onClick={() => openForm(item.destination === "fund" ? "fund" : "syndicate")}>{item.action}</TextAction>}</div>)}</div>
@@ -98,11 +97,7 @@ export default function Nava() {
           <h2>Raising now</h2>
           {(["Raising now", "Upcoming"] as const).map((status) => <div key={status} className="nava-deal-group">{status === "Upcoming" && <h3 className="nava-upcoming-heading">Upcoming</h3>}<div className="nava-deal-rows">{navaDealsSample.filter((item) => item.status === status).map((item) => <Button variant="ghost" key={item.id} className="nava-deal-row" aria-label={`View deal brief, ${item.company}, ${item.status}, ${item.id}`} onClick={() => setDeal(item)}><span className="nava-deal-name"><strong>{item.company}</strong><small>Sample deal, replace with real deal</small></span><span>{item.sector}</span><span>Raising: {item.raising}<br />Instrument: {item.instrument}</span><span className="nava-deal-link">View deal brief<ArrowRight aria-hidden="true" /></span></Button>)}</div></div>)}
         </section>
-        <section className="nava-page-section" id="invest" tabIndex={-1}>
-          <SectionLabel number="06" label="Invest" />
-          <h2>Invest with us</h2>
-          <div className="nava-open-columns">{navaInvestmentOptions.map((option) => <div key={option.title}><h3>{option.title}</h3><p>{option.description}</p><TextAction onClick={() => openForm(option.formType, option.investorType)}>{option.action}</TextAction></div>)}</div>
-        </section>
+        {/* Section 06 "Invest" removed on 2026-11-30. Its options, limits and seat rules remain in src/data/navaInvestmentOptions.ts with its test. */}
         <section className="nava-page-closing"><h2>{content.closing.title}</h2><p>{content.closing.text}</p><Button asChild className="nava-main-action"><Link to="/contact">Partner with us<ArrowRight aria-hidden="true" /></Link></Button></section>
       </div>
     </main>
